@@ -69,7 +69,7 @@
 
   #story .hero h1 .hero-label {
     display: block;
-    font-size: clamp(48px, 5.6vw, 134px);
+    font-size: clamp(32px, 3.6vw, 86px);
     font-weight: 600;
     font-style: normal;
     letter-spacing: -.015em;

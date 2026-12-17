@@ -1,0 +1,8 @@
+/* Preserve extra breathing room without overriding headline typography. */
+@media screen {
+  #story #components .chapter-heading {
+    width: 100%;
+    max-width: 1400px;
+    margin-bottom: clamp(56px, 6vw, 112px);
+  }
+}

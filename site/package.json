@@ -1,0 +1,5 @@
+{
+  "name": "design-system-wrapped-2026-site",
+  "private": true,
+  "scripts": { "start": "python3 -m http.server 4175 --bind 127.0.0.1", "test": "node checks.mjs" }
+}

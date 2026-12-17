@@ -1,0 +1,70 @@
+/* A full-screen snap area with a compact, responsive closing composition. */
+#story #thank-you {
+  min-height: 100svh;
+  height: auto;
+  padding-block: clamp(40px, 4.5vw, 80px);
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin: 0;
+}
+
+.continuous-ready #story #thank-you {
+  isolation: isolate;
+}
+
+#story #thank-you h2 {
+  font-size: clamp(64px, min(9vw, 18svh), 168px);
+}
+
+@media (max-width: 600px) {
+  #story #thank-you h2 {
+    font-size: clamp(48px, min(13vw, 14svh), 72px);
+  }
+}
+
+#story #thank-you .finale-art {
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  aspect-ratio: 1;
+  top: 50%;
+  right: clamp(-120px, -6vw, -40px);
+  transform: translateY(-50%) rotate(25deg);
+}
+
+/* A finite celebration behind the closing copy, never a full-screen interaction layer. */
+#thank-you .finale-celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#thank-you .finale-confetti {
+  position: absolute;
+  display: block;
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--celebration-color);
+  pointer-events: none;
+}
+
+#thank-you .finale-confetti.sparkle {
+  width: 15px;
+  height: 15px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+#thank-you .finale-celebration.is-static .finale-confetti {
+  opacity: .7;
+  transform: none;
+}
+
+@media print {
+  #story #thank-you { min-height: 0; }
+  .continuous-ready #story #thank-you { background: #fff !important; border-top: 0 !important; }
+  #thank-you .finale-celebration { display: none !important; }
+}

@@ -1,0 +1,9 @@
+/* Self-hosted Poppins, licensed under the SIL Open Font License (assets/fonts/OFL.txt). */
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/poppins-regular.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/poppins-medium.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/poppins-semibold.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/poppins-bold.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:800;font-display:swap;src:url('assets/fonts/poppins-extrabold.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:900;font-display:swap;src:url('assets/fonts/poppins-black.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:italic;font-weight:400;font-display:swap;src:url('assets/fonts/poppins-italic.ttf') format('truetype')}
+@font-face{font-family:Poppins;font-style:italic;font-weight:800;font-display:swap;src:url('assets/fonts/poppins-extrabold-italic.ttf') format('truetype')}

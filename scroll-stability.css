@@ -1,0 +1,131 @@
+/* Keep native section and slide snap targets without scroll anchoring shifts. */
+#story :is(.scroll-cards, .scroll-list),
+#story .card-scroll-stop {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-anchor: none;
+}
+
+#story .scroll-stage {
+  overflow-anchor: none;
+}
+
+/* Fixed artwork no longer needs clipped chapter-sized paint surfaces. */
+.continuous-ready #story :is(#foundation, #together, #people, #access, #releases, #components) {
+  overflow: visible;
+}
+
+.continuous-ready .continuous-scene-art {
+  visibility: visible;
+  contain: paint;
+}
+
+/* Static vector paint is cached; the outer layer still moves and crossfades. */
+.continuous-ready .continuous-scene-art svg *,
+.continuous-ready .ribbon-drift {
+  animation: none !important;
+}
+
+.film-grain {
+  background: url('site/assets/grain-tile.png') repeat;
+}
+
+.finale h2 em,
+.finale h2 .thanks-line {
+  display: inline-block;
+}
+
+.motion-word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-block: .12em;
+  margin-block: -.12em;
+}
+.motion-text { display: inline-block; }
+.hero h1 .motion-word,
+.hero h1 .motion-text { display: inline-block; }
+.metric-animating { position: relative; }
+.metric-motion { position: absolute; inset: 0; pointer-events: none; }
+.metric-digit { position: absolute; top: 0; display: block; line-height: inherit; transform-origin: 50% 50%; }
+.metric-digit::before { content: attr(data-glyph); }
+
+.continuous-ready .continuous-scene-art {
+  background: center / cover no-repeat;
+}
+
+.continuous-ready .aurora-field svg { display: none; }
+.continuous-ready .aurora-field { background: url('site/assets/backdrops/ambient.webp?v=blue-main') center / cover no-repeat; }
+
+/* A blue halo follows the organic artwork and fades with the opening scene. */
+.continuous-ready .continuous-scene-art[data-scene-art="top"] {
+  background-image: url('site/assets/backdrops/header-glow.webp');
+}
+
+/* One viewport-relative composition at every desktop size: no cover cropping
+   or breakpoint-specific artwork position. */
+@media screen and (min-width:601px) {
+  .continuous-ready .continuous-scene-art {
+    inset: -3%;
+    background-size: 100% 100%;
+    transform: translate3d(calc(var(--backdrop-x,0px) * .35),calc(var(--backdrop-y,0px) * .15),0);
+  }
+}
+
+/* Keep the Foundation halo centered and uncropped on smaller viewports. */
+@media screen and (max-width:1200px) {
+  .continuous-ready .continuous-scene-art[data-scene-art="foundation"] {
+    inset: 0;
+    background-position: center;
+    background-size: 100% 100%;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .continuous-ready .continuous-scene-art { transform: none !important; }
+}
+
+.continuous-ready .continuous-scene-art > svg {
+  filter: none;
+}
+
+#story .scroll-cards :is(.foundation-grid, .team-stats, .contributors, .access-items, .release-grid) {
+  position: relative;
+  isolation: isolate;
+}
+
+#story .scroll-cards :is(.foundation-grid, .team-stats, .contributors, .access-items, .release-grid) > :not(.slide-ghost) {
+  position: relative;
+  z-index: 1;
+}
+
+/* A decorative outgoing snapshot prevents an all-black frame during incoming fades. */
+#story .slide-ghost {
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  transform: none !important;
+}
+
+/* One reserved row keeps the active slide and its centered information stationary. */
+#story .scroll-cards :is(.foundation-grid, .team-stats, .contributors, .access-items, .release-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(var(--slide-height, 0px), auto);
+  align-items: stretch;
+}
+
+@media print {
+  #story :is(.scroll-cards, .scroll-list),
+  #story .card-scroll-stop { scroll-snap-align: none; }
+  #story .slide-ghost { display: none !important; }
+  #story .scroll-cards :is(.foundation-grid, .team-stats, .contributors, .access-items, .release-grid) {
+    grid-template-rows: auto;
+  }
+  #story .scroll-cards :is(.foundation-card, .team-stat, .contributor, .access-stat, .release-item) > p {
+    min-height: 0 !important;
+  }
+}

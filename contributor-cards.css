@@ -1,0 +1,246 @@
+/* Reference-led collectible fronts; existing names, portraits and controls stay intact. */
+/* Foreground information stays still while the continuous artwork moves behind it. */
+#story .hero-center,
+#story .chapter-heading,
+#story .finale-main,
+#story .scroll-stage .depth-layer,
+#story .scroll-stage .depth-heading {
+  translate: none;
+  scale: 1;
+}
+
+@media screen and (min-width: 901px) {
+  /* Keep the contributor heading and card together on a typical desktop viewport. */
+  #story #people .scroll-stage {
+    padding-block: 24px;
+  }
+
+  #story #people .chapter-heading {
+    display: block;
+    min-height: 0;
+    margin: 0 0 24px;
+  }
+
+  #people .contributor-browser {
+    width: min(100%, 448px);
+    max-width: 448px;
+    gap: 64px;
+    margin-top: 0;
+  }
+
+  #people .contributor-browser .contributors {
+    width: 400px;
+    min-height: 580px;
+    grid-template-rows: minmax(580px, auto);
+    justify-self: start;
+  }
+
+  #people > .contributors,
+  #people .designer-cards {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 64px;
+    padding-right: 48px;
+  }
+
+  #people .contributor {
+    --card-gold: #ffe078;
+    --card-sky: #93edf5;
+    --card-violet: #188bb0;
+    --card-mid: #80cfe4;
+    --card-deep: #174e78;
+    --stack-violet: #37a9cf;
+    --stack-gold: #ffda58;
+    --stack-sage: #a8c86d;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 580px;
+    padding: 28px 76px 26px 24px;
+    border: 1px solid #e8e1ff80;
+    border-radius: 150px 28px 28px 28px;
+    background:
+      linear-gradient(180deg, transparent 40%, #11131552 56%, #11131566 100%),
+      radial-gradient(circle, #fff1a866 .65px, transparent 1.15px) 0 0 / 17px 19px,
+      radial-gradient(circle, #fff7d63d .5px, transparent 1px) 8px 11px / 23px 29px,
+      radial-gradient(ellipse at 2% 0%, var(--card-gold), transparent 51%),
+      radial-gradient(ellipse at 100% 3%, var(--card-sky), transparent 49%),
+      radial-gradient(ellipse at 100% 100%, #6ba6aa66, transparent 42%),
+      linear-gradient(155deg, #d2e2df 0%, var(--card-mid) 32%, var(--card-violet) 53%, var(--card-deep) 100%);
+    box-shadow:
+      12px 10px 0 -1px var(--stack-violet),
+      24px 20px 0 -1px var(--stack-gold),
+      36px 30px 0 -2px var(--stack-sage),
+      48px 40px 0 -2px #272729,
+      0 28px 48px #0006,
+      inset 0 0 22px #fff1;
+  }
+
+  #people .contributor:nth-child(n) {
+    --card-gold: #ffe078;
+    --card-sky: #93edf5;
+    --card-violet: #188bb0;
+  }
+
+  /* Distinct palettes share the same luminous top and deep, readable lower half. */
+  #people .contributor:nth-child(2) {
+    --card-gold: #e4f779;
+    --card-sky: #b2efaa;
+    --card-violet: #31975a;
+    --card-mid: #94dca5;
+    --card-deep: #175238;
+    --stack-violet: #4dbb70;
+    --stack-gold: #d8ed63;
+    --stack-sage: #8ec865;
+  }
+
+  #people .contributor:nth-child(3) {
+    --card-gold: #ddf584;
+    --card-sky: #9ceaff;
+    --card-violet: #326fda;
+    --card-mid: #82bffa;
+    --card-deep: #1d3f8a;
+    --stack-violet: #548ff2;
+    --stack-gold: #cde96d;
+    --stack-sage: #6dc9d0;
+  }
+
+  #people .contributor:nth-child(4) {
+    --card-gold: #ffe477;
+    --card-sky: #ffcc75;
+    --card-violet: #dd8335;
+    --card-mid: #f2c276;
+    --card-deep: #81431d;
+    --stack-violet: #f3a044;
+    --stack-gold: #ffda62;
+    --stack-sage: #cdb56d;
+  }
+
+  #people #designer-karly {
+    --card-gold: #f8e47b;
+    --card-sky: #8ee9d5;
+    --card-violet: #1b9d94;
+    --card-mid: #83d8c2;
+    --card-deep: #175955;
+    --stack-violet: #3abeb1;
+    --stack-gold: #f1d761;
+    --stack-sage: #94cf9d;
+  }
+
+  #people #designer-jan {
+    --card-gold: #e6f77b;
+    --card-sky: #8cebd4;
+    --card-violet: #8350d7;
+    --card-mid: #9bcdb8;
+    --card-deep: #4b2b89;
+    --stack-violet: #a073ed;
+    --stack-gold: #dced64;
+    --stack-sage: #7fd3ac;
+  }
+
+  #people .contributor::before,
+  #people .contributor::after {
+    /* Shadows create the exposed sheets without painting over the iridescent front. */
+    display: none;
+    transform: none;
+  }
+
+  #people .contributor .name-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 284px;
+    margin: 0 0 22px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  #people .contributor .name-art::before,
+  #people .contributor .name-art::after {
+    display: none;
+  }
+
+  #people .contributor .contributor-portrait {
+    width: 274px;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #ebe9df;
+    border-radius: 50%;
+    transform: none;
+    box-shadow: 0 0 0 2px #685b7b66, 0 9px 22px #332b7233;
+  }
+
+  #people .contributor h3 {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 0;
+    background: none;
+    color: #fffdf5;
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    text-align: left;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+    text-shadow: none;
+  }
+
+  #people .contributor p {
+    width: 100%;
+    margin: auto 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid #f3edf5a6;
+    background: none;
+    color: #fffdf5;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .5px;
+    text-align: left;
+    text-shadow: none;
+  }
+
+  #people .contributor-rail {
+    display: flex;
+    width: 50px;
+    border: 0;
+    border-radius: 0 27px 27px 0;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--card-sky) 80%, white),
+      color-mix(in srgb, var(--card-mid) 50%, white) 50%,
+      color-mix(in srgb, var(--card-gold) 65%, white));
+    color: #211638;
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  #people .designer-card .team-transfer {
+    right: 62px;
+    top: 18px;
+    width: 140px;
+  }
+}
+
+/* The pinned scene advances naturally; artificial stops must not tug the section. */
+#people,
+#people .scroll-stage {
+  overflow-anchor: none;
+}
+
+#people .card-scroll-stop {
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+
+@media print {
+  #people .contributor { break-inside: avoid; }
+}

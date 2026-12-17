@@ -1,0 +1,52 @@
+async () => {
+  const browser = document.querySelector('.foundation-browser');
+  const cards = [...browser.querySelectorAll('.foundation-card')];
+  const next = browser.querySelector('[data-foundation-next]');
+  const previous = browser.querySelector('[data-foundation-previous]');
+  const expected = ['35.7%', '13', '81'];
+  const labels = ['of library component references are UI5', 'months adopting UI5 Since the Busy Indicator shipped — a journey that began before 2026.', 'different UI5 components in use'];
+  const failures = [], states = [];
+  const check = (condition, message) => { if (!condition) failures.push(message); };
+  browser.scrollIntoView({ behavior:'instant', block:'center' });
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const initialScroll = scrollY;
+  next.focus({preventScroll:true});
+  next.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}));
+  check(browser.getAttribute('aria-roledescription') === 'carousel','Desktop carousel semantics');
+  check(!browser.querySelector('.foundation-selectors,.foundation-caption,.foundation-hint'),'Adjacent panel/list removed');
+  for (let index = 0; index < 3; index++) {
+    if (index) next.click();
+    await Promise.all(browser.querySelector('.foundation-grid').getAnimations().map(animation => animation.finished.catch(() => {})));
+    const card = cards[index], value = card.querySelector('strong'), label = card.querySelector('p'), art = card.querySelector('.foundation-rays');
+    const v = value.getBoundingClientRect(), l = label.getBoundingClientRect(), a = art.getBoundingClientRect(), c = card.getBoundingClientRect();
+    check(cards.filter(card => !card.hidden).length === 1 && !card.hidden, `Single active card ${index + 1}`);
+    check(value.textContent === expected[index], `Value ${index + 1}`);
+    check(label.innerText.replace(/\s+/g,' ').trim() === labels[index], `Label/context ${index + 1}`);
+    check(card.getAttribute('aria-label').startsWith(`${index + 1} of 3:`), `Named slide ${index + 1}`);
+    check(browser.querySelector('[data-foundation-position]').textContent === `0${index + 1} / 03`, `Position ${index + 1}`);
+    check(!browser.querySelector('.foundation-position').hasAttribute('aria-hidden'),`Accessible position ${index + 1}`);
+    check(browser.querySelector('[data-foundation-status]').textContent.includes(expected[index]), `Announcement ${index + 1}`);
+    check(document.activeElement === next && scrollY === initialScroll, `Focus/scroll stability ${index + 1}`);
+    check(v.bottom <= l.top && l.bottom <= c.bottom && v.top >= c.top, `Separated centered value/label ${index + 1}`);
+    check(Math.abs((v.left + v.right) / 2 - (c.left + c.right) / 2) < 1 && Math.abs((l.left + l.right) / 2 - (c.left + c.right) / 2) < 1, `Centered typography ${index + 1}`);
+    check(!card.querySelector('.foundation-art'), `No circular component image ${index + 1}`);
+    check(c.left >= 0 && c.right <= innerWidth, `Card viewport width ${index + 1}`);
+    check(value.scrollWidth <= value.clientWidth && label.scrollWidth <= label.clientWidth, `Unclipped text ${index + 1}`);
+    check(getComputedStyle(value).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(label).backgroundColor === 'rgba(0, 0, 0, 0)', `No text backplates ${index + 1}`);
+    check(parseFloat(getComputedStyle(value).fontSize) >= 118 && getComputedStyle(value).fontWeight === '800', `Oversized bold metric ${index + 1}`);
+    check(parseFloat(getComputedStyle(label).fontSize) >= 29 && getComputedStyle(label).fontWeight === '800', `Prominent bold heading label ${index + 1}`);
+    check(!card.querySelector('small') || parseFloat(getComputedStyle(card.querySelector('small')).fontSize) >= 17, `Readable secondary context ${index + 1}`);
+    check(art.getAttribute('aria-hidden') === 'true', `Decorative abstract imagery ${index + 1}`);
+    const controls = browser.querySelector('.foundation-controls').getBoundingClientRect();
+    check(controls.top >= c.bottom + 20,`Controls below content ${index + 1}`);
+    check(Math.abs((controls.left + controls.right) / 2 - (c.left + c.right) / 2) < 1,`Centered controls ${index + 1}`);
+    states.push({ value:value.textContent, label:label.innerText, metricSize:getComputedStyle(value).fontSize, labelSize:getComputedStyle(label).fontSize, position:browser.querySelector('[data-foundation-position]').textContent, height:c.height, controlGap:controls.top - c.bottom });
+  }
+  browser.querySelector('[data-foundation-next]').click(); check(!cards[0].hidden, 'Next wraps');
+  browser.querySelector('[data-foundation-previous]').click(); check(!cards[2].hidden, 'Previous wraps');
+  next.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}));
+  check([previous,next].every(button => button.getAttribute('aria-label') && button.querySelector('svg[aria-hidden="true"]') && button.type === 'button'), 'Semantic named arrow controls');
+  check([previous,next].every(button => {const r = button.getBoundingClientRect();return r.width >= 44 && r.height >= 44;}),'44px arrow targets');
+  check(document.documentElement.scrollWidth <= innerWidth, 'No document overflow');
+  return { passed:failures.length === 0, failures, states };
+}

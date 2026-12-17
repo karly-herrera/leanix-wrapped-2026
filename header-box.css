@@ -1,0 +1,115 @@
+/* Leave room for the rotated cube, its lifted lid and the replay prompt. */
+#story .hero .hero-emblem {
+  aspect-ratio: 1;
+  overflow: visible;
+  translate: none;
+}
+
+@media screen and (min-width: 901px) {
+  #story .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 30vw, min(680px, calc(72svh - 100px)));
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  #story .hero {
+    padding-right: clamp(112px, 7vw, 260px);
+  }
+}
+
+@media screen and (min-width: 901px) and (max-height: 800px) {
+  #story .hero {
+    align-content: start;
+  }
+  #story .hero .hero-emblem {
+    align-self: start;
+    margin-top: clamp(72px, 12svh, 96px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #story .hero .hero-emblem {
+    top: 64px;
+  }
+  #story .hero .hero-center {
+    padding-top: 320px;
+  }
+}
+
+#story .hero .box-shell {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#story .hero .box-interior,
+#story .hero .box-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  pointer-events: none;
+}
+
+#story .hero .box-interior {
+  z-index: 1;
+  display: none;
+}
+
+#story .hero .box-open .box-interior {
+  display: block;
+}
+
+#story .hero .box-logos {
+  z-index: 3;
+}
+
+#story .hero .box-front {
+  z-index: 4;
+}
+
+#story .hero .box-trigger {
+  z-index: 5;
+}
+
+#story .hero .box-open .box-lid {
+  transform: translateY(-76px) rotate(-14deg);
+}
+
+/* Badge proportions follow the box, and their lower edges tuck behind its rim. */
+#story .hero .box-badge {
+  width: 18%;
+  height: 23%;
+  padding: 2%;
+  gap: 0;
+  border-radius: clamp(7px, 1vw, 16px);
+}
+
+#story .hero .box-badge svg {
+  width: 60%;
+  height: 68%;
+  overflow: visible;
+  filter: none;
+}
+
+#story .hero .box-badge[data-brand="figma"] {
+  left: 26%;
+  top: 25%;
+  --badge-turn: -15deg;
+}
+
+#story .hero .box-badge[data-brand="storybook"] {
+  left: 42%;
+  top: 33%;
+  --badge-turn: 4deg;
+}
+
+#story .hero .box-badge[data-brand="ui5"] {
+  left: 58%;
+  top: 25%;
+  --badge-turn: 16deg;
+}

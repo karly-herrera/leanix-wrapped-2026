@@ -10,7 +10,7 @@ try {
     await page.goto(new URL('./index.html',import.meta.url).href);
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('.ui5-carousel-pagination button:not(.ui5-page-dot)').count(),0);
-    for (const [id,count] of [['foundation',3],['together',3],['people',6],['access',2],['releases',5]]) {
+    for (const [id,count] of [['foundation',4],['together',3],['people',6],['access',2],['releases',5]]) {
       const dots=page.locator(`#${id} .ui5-page-dot`);
       assert.equal(await dots.count(),count);
       await dots.last().click();

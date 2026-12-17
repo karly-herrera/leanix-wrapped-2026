@@ -11,7 +11,7 @@ assert.ok(/href="scroll-stability\.css(?:\?[^\"]*)?"/.test(html) && html.include
 const scrollStyles = readFileSync(new URL('./scroll-stability.css', import.meta.url), 'utf8');
 assert.match(scrollStyles, /#story \.card-scroll-stop\s*\{\s*scroll-snap-align: start;\s*scroll-snap-stop: always;/, 'The stability stylesheet must preserve native slide snap targets');
 assert.ok(html.includes('const prepareSlideChange') && !html.includes('previous.cloneNode(true)') && html.includes('const initialOpacity = .8') && html.includes("scene.layer.style.visibility = 'visible'"), 'Incoming slides stay visible without overlapping cloned cards; background layers remain painted');
-const metrics = ['35.7%', '13', '81', '30', '215', '128', '196', '124', '511', '39', '74', '16', '5', '3,098', '568', '438'];
+const metrics = ['35.7%', '13', '81', '38', '30', '215', '128', '196', '124', '511', '39', '74', '16', '5', '3,098', '568', '438'];
 for (const metric of metrics) assert.ok(html.includes(`>${metric}</strong>`), `Missing metric ${metric}`);
 const engineers = [
   ['Marvin Rohde', 'Senior Software Engineer', 'marvin-rohde.webp'],
@@ -100,14 +100,14 @@ assert.equal((html.match(/class="foundation-step" type="button"/g) || []).length
 assert.ok(html.includes('cancelFoundationAnimation'),'Foundation must cancel motion on Pause/reduced motion');
 assert.ok(!html.includes('UI5 is becoming part of our everyday toolkit.'), 'Remove the foundation introductory copy block');
 assert.ok(!html.includes('From Storybook to Figma.') && !html.includes('A year of updates, decisions, and releases.'), 'Remove the visible release section introduction');
-const chapterTitles = ['A new foundation', 'Built together', 'Meet our Design System Contributors.', 'Better access', 'A year of releases', 'The go-to components'];
+const chapterTitles = ['A new foundation', 'Built together', 'Meet our Design System Contributors', 'Better access', 'A year of progress', 'The go-to components'];
 assert.ok(html.includes('font-family:"Arial Black",Arial,sans-serif;font-weight:900'), 'Chapter headlines should use very heavy display typography');
 const chapters = [...html.matchAll(/<section class="chapter [^>]+>([\s\S]*?)<\/section>/g)].map(match => match[1]);
 assert.equal(chapters.length, chapterTitles.length);
 chapters.forEach((chapter, index) => {
   assert.ok(chapter.includes(`>${chapterTitles[index]}</h2>`), `Chapter ${index + 1} needs its navigation name as the headline`);
   assert.ok(!chapter.includes('class="chapter-label"'), 'Remove divider-line chapter labels');
-  assert.match(chapter, /<h2 class="section-title"[^>]+>[^<]+<\/h2><p class="copy">[^<]+<\/p>/, 'Every headline needs a short descriptive subline');
+  assert.match(chapter, /<h2 class="section-title"[^>]+>[^<]+<\/h2><p class="copy">(?:[^<]|<br\s*\/?>)+<\/p>/, 'Every headline needs a descriptive subline, with optional line breaks');
   assert.ok(!chapter.includes('class="chapter-number"'), 'Remove the numbering above section titles');
 });
 assert.ok(html.includes('scroll-snap-type:y mandatory') && html.includes('scroll-snap-stop:always'), 'Firm native section snapping required at every screen size');
@@ -121,7 +121,7 @@ assert.ok(html.includes('playContentStagger') && html.includes('staggerCardConte
 assert.match(html, /id="access-item-2"><strong>124<\/strong><p>Accessibility<br>tickets delivered<\/p>/, 'Add the supplied accessibility ticket metric as the second item');
 assert.ok(html.includes('updateListReveal') && html.includes('--row-visibility') && html.includes('listScene.stops'), 'The go-to component rows must reveal progressively with scrolling');
 assert.ok(html.includes('<a class="start-link" href="#foundation">Scroll to unwrap the year'), 'The hero needs a native unwrap button beneath its title');
-assert.ok(html.includes('This is our year, by design.') && html.includes('The people. The progress. The little components behind the big picture.'), 'Retain the restored hero subline');
+assert.ok(html.includes('So, what did we get up to in 2026?') && html.includes('A look back at what we built, what changed, and who helped make it happen.'), 'Retain the current hero introduction');
 assert.ok(html.includes('.foundation-card,.team-stat,.people .contributor,.release-browser .release-item,.release-browser.is-carousel .release-item,.release-browser.is-carousel .release-item:nth-child(n){border-radius:32px}'), 'All actual card fronts need the latest 32px corner treatment');
 assert.ok(html.includes('font-size:clamp(48px,36cqi,144px);font-weight:800'), 'Foundation metric must use reference-scale bold, card-relative typography');
 assert.ok(html.includes('font-size:clamp(20px,8.8cqi,34px);font-weight:800;line-height:1.15'), 'Foundation labels must be prominent bold headings');
@@ -129,4 +129,4 @@ assert.ok(html.includes('font-size:17px;line-height:1.5;font-weight:400;margin-t
 assert.ok(html.includes('id="fluid-cover"') && html.includes('id="cover-loop"'),'Original organic fluid cover art required');
 assert.equal((html.match(/class="release-flow"/g) || []).length,5,'Every release cover needs fluid art');
 assert.ok(html.includes('.motion-paused .flow-drift,.motion-paused .flow-thread{animation-play-state:paused}'),'Pause must stop fluid artwork');
-console.log('PASS: 16 verified metrics, 4 supplied engineer portrait/name/title pairs, 2 supplied design credits in one contributor chapter, retained art, 6 chapters, unique IDs, valid anchors, JS syntax, local assets, motion cancellation, and focus protection.');
+console.log('PASS: 17 verified metrics, 4 supplied engineer portrait/name/title pairs, 2 supplied design credits in one contributor chapter, retained art, 6 chapters, unique IDs, valid anchors, JS syntax, local assets, motion cancellation, and focus protection.');

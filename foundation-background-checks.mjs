@@ -7,7 +7,7 @@ try {
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
     await page.goto(new URL('./index.html',import.meta.url).href);
     await page.evaluate(()=>document.fonts.ready);
-    for(let index=0;index<3;index++) {
+    for(let index=0;index<4;index++) {
       await page.locator('#foundation').evaluate((section,index)=>{
         const step=parseFloat(section.querySelector('.scroll-stage').style.minHeight);
         window.scrollTo({top:section.getBoundingClientRect().top+scrollY+step*index,behavior:'instant'});
@@ -25,7 +25,7 @@ try {
       assert.ok(backdrop.image.includes('foundation.webp'));
       if(index===0 && [1024,390].includes(width))await page.screenshot({path:`screenshots/foundation-background-centered-${width}.png`});
     }
-    console.log(`PASS ${width}×${height}: Foundation halo centered and uncropped on all three slides`);
+    console.log(`PASS ${width}×${height}: Foundation halo centered and uncropped on all four slides`);
     await page.close();
   }
   const page=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'no-preference'});

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE_PATH || '/Users/I767314/leanix-demo-recording/node_modules/playwright');
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const scenes = [
-  ['foundation', '.foundation-card', 3],
+  ['foundation', '.foundation-card', 4],
   ['together', '.team-stat', 3],
   ['people', '.contributor', 6],
   ['access', '.access-stat', 2],

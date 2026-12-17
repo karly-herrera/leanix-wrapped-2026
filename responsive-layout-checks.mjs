@@ -73,8 +73,8 @@ try {
     await page.waitForTimeout(1300);
     assert.equal(await page.locator('#foundation').getAttribute('data-scroll-card'),'1');
     await page.locator('#foundation .ui5-page-dot').last().click();
-    await page.waitForFunction(()=>document.querySelector('#foundation').dataset.scrollCard==='2');
-    assert.equal(await page.locator('#foundation .ui5-page-dot[aria-current="true"]').getAttribute('aria-label'),'Go to page 3 of 3');
+    await page.waitForFunction(()=>document.querySelector('#foundation').dataset.scrollCard==='3');
+    assert.equal(await page.locator('#foundation .ui5-page-dot[aria-current="true"]').getAttribute('aria-label'),'Go to page 4 of 4');
     results.push({width,normalMotion:'PASS',automaticBoxAndScrollAndDots:'PASS'});
     await page.close();
   }

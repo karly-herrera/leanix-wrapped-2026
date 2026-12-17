@@ -1,6 +1,8 @@
 # LeanIX Design System Wrapped 2026
 
-**Small-screen Foundation backdrop:** At 1200px and below, Foundation’s halo fits the viewport without cover cropping, overscan or scroll-linked offsets. It stays centered on all three slides; larger desktop artwork and other section backgrounds are unchanged. Validate with `node foundation-background-checks.mjs`.
+**Foundation cleanup metric:** Added a fourth “A new foundation” slide: **38 LX component groups deprecated**, confirmed by the owner as a 2026 count. The existing blue-number treatment, centered background, native scroll sequence and dot navigation are reused. Validate with `node foundation-deprecation-checks.mjs`.
+
+**Small-screen Foundation backdrop:** At 1200px and below, Foundation’s halo fits the viewport without cover cropping, overscan or scroll-linked offsets. It stays centered on all four slides; larger desktop artwork and other section backgrounds are unchanged. Validate with `node foundation-background-checks.mjs`.
 
 **Paired, scaling header:** The opening now uses a bounded text column with the box immediately after it, rather than stretching the box toward the far right. Desktop headline type scales up to 200px, supporting copy to 32px, and the blue box to 960px, constrained by available width and height. The text stays left-aligned, with extra right-side breathing room and smaller-desktop containment preserved.
 

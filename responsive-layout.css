@@ -69,7 +69,7 @@
 
   #story .hero h1 .hero-label {
     display: block;
-    font-size: clamp(24px, 2.2vw, 38px);
+    font-size: clamp(48px, 5.6vw, 134px);
     font-weight: 600;
     font-style: normal;
     letter-spacing: -.015em;
@@ -89,7 +89,7 @@
   }
 
   #story .hero h1 .year {
-    font-size: min(10.4vw, 34cqi, 250px);
+    font-size: min(12.5vw, 41cqi, 300px);
     padding-right: .12em;
     font-style: italic;
     line-height: 1.05;
